@@ -1,0 +1,28 @@
+{
+  "name": "morph",
+  "version": "1.0.0",
+  "contextFileName": "GEMINI.md",
+  "settings": [
+    {
+      "name": "Morph API Key",
+      "description": "API key for Morph fast apply and WarpGrep.",
+      "envVar": "MORPH_API_KEY",
+      "sensitive": true
+    }
+  ],
+  "mcpServers": {
+    "morph": {
+      "command": "node",
+      "args": ["${extensionPath}${/}morph-server.js"],
+      "cwd": "${extensionPath}",
+      "env": {
+        "WORKSPACE_PATH": "${workspacePath}"
+      },
+      "includeTools": [
+        "morph_edit",
+        "warpgrep_codebase_search",
+        "warpgrep_github_search"
+      ]
+    }
+  }
+}
